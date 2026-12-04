@@ -1,0 +1,48 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<h1>Listado de productos</h1>
+
+<p>
+    <a class="btn" asp-action="Create">Nuevo producto</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Vencimiento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6">No hay productos registrados.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var producto in Model)
+            {
+                <tr>
+                    <td>@producto.Nombre</td>
+                    <td>@(producto.Categoria?.Nombre ?? "Sin categoría")</td>
+                    <td>@producto.Precio.ToString("C2")</td>
+                    <td>@producto.Stock</td>
+                    <td>@(producto.FechaVencimiento?.ToString("dd/MM/yyyy") ?? "-")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@producto.Id">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@producto.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

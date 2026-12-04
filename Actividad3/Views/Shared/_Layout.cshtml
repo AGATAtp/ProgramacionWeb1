@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tiendita</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+        header { background: #1f3a5f; color: #fff; padding: 1rem 2rem; }
+        header a { color: #fff; text-decoration: none; font-weight: 600; }
+        main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: .65rem .75rem; border-bottom: 1px solid #e2e5e9; text-align: left; }
+        th { background: #eef2f7; }
+        .btn { display: inline-block; padding: .5rem .9rem; background: #1f3a5f; color: #fff;
+               border: none; border-radius: 4px; text-decoration: none; cursor: pointer; }
+        .btn-danger { background: #b3261e; }
+        .btn-secondary { background: #5f6b7a; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: .25rem; }
+        .form-control { width: 100%; padding: .5rem; box-sizing: border-box; border: 1px solid #b9c0c8; border-radius: 4px; }
+        .text-danger { color: #b3261e; font-size: .9rem; }
+        .validation-summary-errors ul { margin: 0; padding-left: 1.2rem; }
+        .detalle { background: #fff; padding: 1rem 1.25rem; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a asp-controller="Productos" asp-action="Index">Tiendita - Productos</a>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

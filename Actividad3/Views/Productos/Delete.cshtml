@@ -1,0 +1,32 @@
+@model Producto
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+
+<h1>Eliminar producto</h1>
+
+<div class="detalle">
+    <h3>¿Confirma que desea eliminar este producto?</h3>
+    <dl>
+        <dt>Nombre</dt>
+        <dd>@Model.Nombre</dd>
+
+        <dt>Categoría</dt>
+        <dd>@(Model.Categoria?.Nombre ?? "Sin categoría")</dd>
+
+        <dt>Precio</dt>
+        <dd>@Model.Precio.ToString("C2")</dd>
+
+        <dt>Stock</dt>
+        <dd>@Model.Stock</dd>
+
+        <dt>Vencimiento</dt>
+        <dd>@(Model.FechaVencimiento?.ToString("dd/MM/yyyy") ?? "-")</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>
