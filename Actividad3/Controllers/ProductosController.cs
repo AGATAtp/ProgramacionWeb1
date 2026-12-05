@@ -9,19 +9,41 @@ namespace Actividad3.Controllers;
 public class ProductosController : Controller
 {
     private readonly TienditaContext _context;
-    public ProductosController(TienditaContext context)
-    {
-        _context = context;
-    }
+
+    // DIP: el contexto llega por constructor; el controlador no sabe cómo se crea ni qué proveedor usa.
+    // Eso permite cambiarlo o testear con un doble sin tocar esta clase.
+    public ProductosController(TienditaContext context) => _context = context;
 
     // GET: /Productos
-    // Async: libera el hilo del servidor mientras SQL Server responde.
-    // AsNoTracking: consulta de solo lectura, no necesitamos que EF vigile los cambios.
-    public async Task<IActionResult> Index()
+    // Include trae la categoría en la misma consulta; AsNoTracking evita que EF siga entidades de solo lectura.
+    // async/await mantiene libre el hilo del servidor mientras responde SQL Server.
+    public async Task<IActionResult> Index() =>
+        View(await _context.Productos
+            .Include(p => p.Categoria)
+            .AsNoTracking()
+            .ToListAsync());
+
+    // GET: /promociones-del-mes/barrio-norte
+    // Ruta SEO-friendly: una URL legible y con palabras clave ("promociones",
+    // "barrio-norte") frente a la ruta convencional /Productos/OfertasEspeciales.
+    // Los buscadores indexan mejor el texto de la URL y el usuario entiende el
+    // contenido antes de hacer clic; ademas el atributo [Route] desacopla la
+    // direccion publica del nombre interno de la accion, permitiendo cambiarla
+    // sin romper enlaces ni el resto del codigo.
+    [Route("promociones-del-mes/barrio-norte")]
+    public async Task<IActionResult> OfertasEspeciales()
     {
+        ViewData["Message"] = "Ofertas exclusivas para los vecinos del barrio.";
+
+        // Productos relevantes para la promocion: con stock disponible,
+        // ordenados por precio (los mas convenientes primero).
+        // AsNoTracking porque solo se muestra informacion y async/await libera
+        // el hilo del servidor mientras SQL Server responde.
         var productos = await _context.Productos
             .Include(p => p.Categoria)
             .AsNoTracking()
+            .Where(p => p.Stock > 0)
+            .OrderBy(p => p.Precio)
             .ToListAsync();
 
         return View(productos);

@@ -1,0 +1,266 @@
+:root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --text: #1c2127;
+    --muted: #5b6672;
+    --border: #d4dae1;
+    --accent: #2f5d7c;
+    --accent-dark: #244a63;
+    --danger: #a0352c;
+    --danger-dark: #822a23;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+}
+
+.site-header {
+    background: #26323d;
+    border-bottom: 3px solid var(--accent);
+}
+
+.site-header__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.brand:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.site-nav a {
+    color: #c9d3dd;
+    font-size: 0.92rem;
+}
+
+.site-nav a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-main {
+    max-width: 1080px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+th,
+td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #e9edf1;
+    color: #39434e;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f8f9fb;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 0.85rem;
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--accent-dark);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: #e6eaee;
+    color: #2d3945;
+    border-color: #c6ced7;
+}
+
+.btn-secondary:hover {
+    background: #d8dee5;
+    color: #1c2127;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger-dark);
+}
+
+form {
+    max-width: 640px;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #39434e;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #b9c2cc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    outline: 2px solid rgba(47, 93, 124, 0.18);
+    outline-offset: 0;
+}
+
+.input-validation-error {
+    border-color: var(--danger);
+}
+
+.text-danger {
+    color: var(--danger);
+    font-size: 0.86rem;
+}
+
+.validation-summary-errors {
+    margin-bottom: 1rem;
+    padding: 0.65rem 0.85rem;
+    background: #fbecea;
+    border: 1px solid #e2b4ae;
+    border-radius: 4px;
+}
+
+.validation-summary-errors ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.detalle {
+    max-width: 640px;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.detalle h3 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.detalle dl {
+    margin: 0;
+}
+
+.detalle dt {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.detalle dd {
+    margin: 0.15rem 0 0.85rem;
+}
+
+.detalle dd:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .site-header__inner,
+    .site-main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    th,
+    td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}

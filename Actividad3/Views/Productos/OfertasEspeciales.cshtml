@@ -1,0 +1,43 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Ofertas especiales";
+    // SEO: el titulo y la ruta legible (/promociones-del-mes/barrio-norte)
+    // describen el contenido, lo que ayuda a los buscadores y al usuario.
+}
+
+<h1>@ViewData["Message"]</h1>
+
+<p>
+    <a class="btn btn-secondary" asp-action="Index">Volver al listado</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4">No hay ofertas disponibles por el momento.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var producto in Model)
+            {
+                <tr>
+                    <td>@producto.Nombre</td>
+                    <td>@(producto.Categoria?.Nombre ?? "Sin categoría")</td>
+                    <td>@producto.Precio.ToString("C2")</td>
+                    <td>@producto.Stock</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
